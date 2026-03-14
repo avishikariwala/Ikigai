@@ -1,0 +1,499 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@100;200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --w:#FFFFFF;--lg:#E9EAEC;--mg:#B0B0B1;--dg:#3D3D3D;--bk:#000000;
+  --fp:'Josefin Sans','Century Gothic','Futura',sans-serif;
+  --fs:'Cormorant Garamond',Georgia,serif;
+}
+body{font-family:var(--fp);background:#B8B8B8;}
+
+/* PAGE WRAPPER */
+.page{max-width:920px;margin:0 auto;background:var(--w);overflow:hidden;box-shadow:0 8px 60px rgba(0,0,0,0.18);}
+
+/* MARBLE TEXTURE */
+.marble{
+  background-color:var(--lg);
+  background-image:
+    repeating-linear-gradient(112deg,transparent,transparent 42px,rgba(160,160,162,0.16) 42px,rgba(160,160,162,0.16) 43px),
+    repeating-linear-gradient(71deg,transparent,transparent 58px,rgba(180,180,182,0.11) 58px,rgba(180,180,182,0.11) 59px),
+    repeating-linear-gradient(158deg,transparent,transparent 80px,rgba(145,145,147,0.08) 80px,rgba(145,145,147,0.08) 81px);
+}
+
+/* ── NAV ── */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 48px;background:var(--w);
+  border-bottom:0.5px solid var(--lg);
+  position:sticky;top:0;z-index:100;
+}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-txt{font-family:var(--fp);font-size:13px;font-weight:300;letter-spacing:0.32em;color:var(--dg);text-transform:uppercase;}
+.nav-links{display:flex;gap:22px;font-size:8.5px;font-weight:300;letter-spacing:0.14em;color:var(--mg);text-transform:uppercase;}
+.nav-cta{padding:9px 22px;border:0.5px solid var(--dg);color:var(--dg);font-family:var(--fp);font-size:8px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.nav-cta:hover{background:var(--dg);color:var(--w);}
+
+/* ── HERO ── */
+.hero{
+  padding:72px 48px 60px;display:flex;gap:28px;align-items:flex-start;
+  min-height:420px;position:relative;overflow:hidden;
+}
+.hero.marble{}
+/* decorative circle */
+.hero::after{content:'';position:absolute;right:-100px;top:-100px;width:380px;height:380px;border-radius:50%;background:rgba(176,176,177,0.07);pointer-events:none;}
+.hero-left{flex:1;position:relative;z-index:1;}
+.eyebrow{font-size:8px;font-weight:300;letter-spacing:0.26em;text-transform:uppercase;color:var(--mg);margin-bottom:16px;}
+.h1{font-family:var(--fp);font-size:44px;font-weight:100;letter-spacing:0.16em;line-height:1.08;color:var(--dg);text-transform:uppercase;margin-bottom:6px;}
+.h1-sub{font-family:var(--fs);font-size:21px;font-weight:300;font-style:italic;color:var(--mg);margin-bottom:24px;letter-spacing:0.04em;line-height:1.4;}
+.hero-body{font-size:10.5px;font-weight:300;letter-spacing:0.055em;color:var(--dg);line-height:1.9;max-width:375px;margin-bottom:32px;}
+.btns{display:flex;gap:12px;align-items:center;}
+.btn-blk{padding:13px 28px;background:var(--bk);color:var(--w);font-family:var(--fp);font-size:8px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.btn-blk:hover{opacity:.8;}
+.btn-out{padding:13px 28px;border:0.5px solid var(--dg);color:var(--dg);font-family:var(--fp);font-size:8px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-out:hover{background:var(--dg);color:var(--w);}
+.hero-right{display:flex;flex-direction:column;gap:10px;min-width:170px;position:relative;z-index:1;}
+.stat{background:rgba(255,255,255,0.8);border:0.5px solid rgba(176,176,177,0.45);padding:18px 19px;backdrop-filter:blur(4px);}
+.stat-lbl{font-size:7.5px;font-weight:300;letter-spacing:0.22em;text-transform:uppercase;color:var(--mg);margin-bottom:8px;}
+.stat-val{font-family:var(--fp);font-size:30px;font-weight:100;letter-spacing:0.08em;color:var(--dg);line-height:1;margin-bottom:4px;}
+.stat-sub{font-size:9px;font-weight:300;letter-spacing:0.04em;color:var(--mg);line-height:1.5;}
+
+/* ── STRIP ── */
+.strip{background:var(--bk);display:flex;}
+.si{flex:1;padding:16px 8px;border-right:0.5px solid rgba(255,255,255,0.07);text-align:center;cursor:pointer;transition:background .2s;}
+.si:last-child{border-right:none;}
+.si:hover{background:rgba(255,255,255,0.04);}
+.si-top{font-size:9px;font-weight:300;letter-spacing:0.13em;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:4px;}
+.si-bot{font-size:7.5px;font-weight:300;letter-spacing:0.04em;color:rgba(255,255,255,0.28);font-style:italic;}
+
+/* ── GENERIC SECTION ── */
+.sec{padding:56px 48px;}
+.sec-eye{font-size:7.5px;font-weight:300;letter-spacing:0.3em;text-transform:uppercase;color:var(--mg);margin-bottom:13px;}
+.sec-h2{font-family:var(--fp);font-size:22px;font-weight:200;letter-spacing:0.16em;text-transform:uppercase;color:var(--dg);line-height:1.3;}
+.sec-it{font-family:var(--fs);font-size:16px;font-weight:300;font-style:italic;color:var(--mg);margin-top:4px;letter-spacing:0.04em;}
+.sec-p{font-size:10.5px;font-weight:300;letter-spacing:0.055em;line-height:1.9;color:var(--dg);margin-top:20px;}
+.txt-link{font-size:9px;font-weight:400;letter-spacing:0.16em;text-transform:uppercase;color:var(--dg);text-decoration:underline;text-underline-offset:4px;display:inline-block;margin-top:18px;cursor:pointer;}
+
+/* ── WHY SECTION ── */
+.why-wrap{display:flex;gap:48px;}
+.why-right{width:210px;flex-shrink:0;display:flex;flex-direction:column;gap:10px;}
+.rsn{padding:18px 16px;background:var(--lg);border-left:2px solid var(--mg);}
+.rsn strong{display:block;font-size:9px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--dg);margin-bottom:6px;}
+.rsn p{font-size:9.5px;font-weight:300;letter-spacing:0.04em;line-height:1.7;color:var(--mg);}
+
+/* ── ELIGIBILITY ── */
+.eg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;}
+.ec{background:var(--w);padding:22px 18px;border-top:2px solid var(--dg);}
+.en{font-family:var(--fp);font-size:28px;font-weight:100;letter-spacing:0.1em;color:var(--lg);margin-bottom:10px;}
+.et{font-size:9.5px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--dg);margin-bottom:8px;}
+.eb{font-size:9.5px;font-weight:300;letter-spacing:0.04em;line-height:1.75;color:var(--mg);}
+
+/* ── MEDICATIONS ── */
+.mtabs{display:flex;border-bottom:0.5px solid var(--lg);margin:26px 0 0;}
+.mtab{padding:10px 20px;font-size:8.5px;font-weight:300;letter-spacing:0.16em;text-transform:uppercase;color:var(--mg);cursor:pointer;border-bottom:1.5px solid transparent;margin-bottom:-0.5px;transition:color .2s;}
+.mtab.on{color:var(--dg);border-bottom-color:var(--dg);}
+.mpanel{display:none;}
+.mpanel.on{display:block;}
+.mrow{display:flex;align-items:flex-start;padding:20px 0;border-bottom:0.5px solid var(--lg);gap:18px;}
+.mrow:last-child{border-bottom:none;}
+.mn{font-family:var(--fp);font-size:20px;font-weight:100;letter-spacing:0.1em;color:var(--lg);min-width:36px;padding-top:2px;}
+.mi{flex:1;}
+.mname{font-size:11px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--dg);margin-bottom:3px;}
+.mdesc{font-family:var(--fs);font-size:13px;font-weight:300;font-style:italic;color:var(--mg);margin-bottom:4px;}
+.mtrial{font-size:9px;font-weight:300;letter-spacing:0.04em;color:var(--mg);line-height:1.6;}
+.minv{display:inline-block;margin-top:5px;font-size:7.5px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;padding:3px 10px;border:0.5px solid var(--mg);color:var(--mg);}
+.mbadge{padding:5px 12px;border:0.5px solid var(--mg);font-size:7px;font-weight:300;letter-spacing:0.16em;text-transform:uppercase;color:var(--mg);white-space:nowrap;flex-shrink:0;align-self:flex-start;margin-top:3px;}
+.marr{font-size:12px;color:var(--mg);flex-shrink:0;align-self:center;}
+
+/* ── TRIAL DATA ── */
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;}
+.tc{border:0.5px solid var(--lg);padding:20px 15px;background:var(--w);}
+.td{font-size:8px;font-weight:400;letter-spacing:0.14em;text-transform:uppercase;color:var(--mg);margin-bottom:8px;}
+.tp{font-family:var(--fp);font-size:26px;font-weight:100;letter-spacing:0.06em;color:var(--dg);line-height:1;margin-bottom:4px;}
+.ts{font-size:7.5px;font-weight:300;letter-spacing:0.04em;color:var(--mg);font-style:italic;line-height:1.5;}
+
+/* ── COST BAR ── */
+.costbar{background:var(--dg);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.cl{font-size:7.5px;font-weight:300;letter-spacing:0.24em;text-transform:uppercase;color:rgba(255,255,255,0.38);margin-bottom:8px;}
+.cv{font-family:var(--fp);font-size:32px;font-weight:100;letter-spacing:0.1em;color:var(--w);line-height:1;}
+.cs{font-size:8.5px;font-weight:300;letter-spacing:0.06em;color:rgba(255,255,255,0.35);margin-top:5px;}
+.cn{font-size:10px;font-weight:300;letter-spacing:0.04em;line-height:1.8;color:rgba(255,255,255,0.42);max-width:340px;}
+
+/* ── HOW IT WORKS ── */
+.howsteps{display:flex;margin-top:40px;position:relative;}
+.howsteps::before{content:'';position:absolute;top:16px;left:16px;right:16px;height:0.5px;background:rgba(255,255,255,0.08);}
+.step{flex:1;text-align:center;}
+.sdot{width:32px;height:32px;border-radius:50%;border:0.5px solid rgba(255,255,255,0.16);display:flex;align-items:center;justify-content:center;margin:0 auto 13px;font-size:9px;font-weight:300;letter-spacing:0.06em;color:rgba(255,255,255,0.3);position:relative;z-index:1;background:var(--bk);}
+.sdot.on{background:var(--w);border-color:var(--w);color:var(--bk);font-weight:400;}
+.st{font-size:8.5px;font-weight:300;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:7px;}
+.ss{font-size:9px;font-weight:300;letter-spacing:0.03em;line-height:1.6;color:rgba(255,255,255,0.28);}
+
+/* ── DOCTOR ── */
+.docwrap{display:flex;gap:34px;align-items:flex-start;}
+.docphoto{
+  width:138px;height:168px;flex-shrink:0;
+  background:var(--lg);
+  background-image:repeating-linear-gradient(108deg,transparent,transparent 18px,rgba(155,155,157,0.18) 18px,rgba(155,155,157,0.18) 19px),repeating-linear-gradient(72deg,transparent,transparent 27px,rgba(170,170,172,0.12) 27px,rgba(170,170,172,0.12) 28px);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:14px;font-size:8px;font-weight:300;letter-spacing:0.1em;color:var(--mg);text-transform:uppercase;
+}
+.docname{font-family:var(--fp);font-size:23px;font-weight:200;letter-spacing:0.22em;text-transform:uppercase;color:var(--dg);margin-bottom:4px;}
+.doctit{font-family:var(--fs);font-size:13px;font-weight:300;font-style:italic;color:var(--mg);margin-bottom:20px;letter-spacing:0.04em;}
+.credlist{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
+.cred{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:300;letter-spacing:0.07em;color:var(--dg);}
+.cred::before{content:'';display:block;width:18px;height:0.5px;background:var(--mg);flex-shrink:0;}
+.docbio{font-size:10.5px;font-weight:300;letter-spacing:0.05em;line-height:1.85;color:var(--mg);padding-top:16px;border-top:0.5px solid var(--lg);}
+.locs{display:flex;gap:10px;margin-top:18px;}
+.loc{flex:1;background:var(--lg);padding:14px 15px;display:flex;gap:9px;align-items:flex-start;}
+.locdot{width:6px;height:6px;border-radius:50%;background:var(--mg);margin-top:4px;flex-shrink:0;}
+.locname{font-size:9.5px;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--dg);margin-bottom:3px;}
+.locaddr{font-size:9.5px;font-weight:300;letter-spacing:0.04em;color:var(--mg);line-height:1.5;}
+
+/* ── CTA BAR ── */
+.ctabar{padding:54px 48px;display:flex;justify-content:space-between;align-items:center;gap:28px;}
+.ctaeye{font-size:7.5px;font-weight:300;letter-spacing:0.26em;text-transform:uppercase;color:var(--mg);margin-bottom:11px;}
+.ctah2{font-family:var(--fp);font-size:26px;font-weight:200;letter-spacing:0.16em;text-transform:uppercase;color:var(--dg);line-height:1.25;margin-bottom:6px;}
+.ctait{font-family:var(--fs);font-size:15px;font-weight:300;font-style:italic;color:var(--mg);letter-spacing:0.04em;}
+.ctabtns{display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex-shrink:0;}
+.wabtn{display:flex;align-items:center;gap:10px;padding:14px 26px;background:var(--dg);color:var(--w);font-family:var(--fp);font-size:8.5px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:opacity .2s;}
+.wabtn:hover{opacity:.85;}
+.wadot{width:7px;height:7px;border-radius:50%;background:#25D366;flex-shrink:0;}
+.bkbtn{display:flex;align-items:center;gap:10px;padding:14px 26px;border:0.5px solid var(--dg);color:var(--dg);font-family:var(--fp);font-size:8.5px;font-weight:300;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.bkbtn:hover{background:var(--dg);color:var(--w);}
+
+/* ── FOOTER ── */
+.footer{padding:24px 48px;background:var(--bk);display:flex;justify-content:space-between;align-items:center;}
+.flogo{font-family:var(--fp);font-size:12px;font-weight:200;letter-spacing:0.32em;color:rgba(255,255,255,0.3);text-transform:uppercase;}
+.flinks{display:flex;gap:20px;font-size:8px;font-weight:300;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.18);}
+
+/* ── FLOATING WA ── */
+.wafloat{position:fixed;bottom:20px;right:20px;width:46px;height:46px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 18px rgba(0,0,0,0.2);z-index:999;cursor:pointer;font-size:21px;}
+
+/* DIVIDER LINE */
+.divline{height:0.5px;background:var(--lg);margin:0 48px;}
+</style>
+
+<div style="padding:20px;background:#B0B0B0;">
+<div class="page">
+
+<!-- ═══ NAV ═══ -->
+<div class="nav">
+  <div class="logo">
+    <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="13.5" r="11.5" stroke="#B0B0B1" stroke-width="0.65" fill="none"/>
+      <circle cx="13" cy="25" r="11.5" stroke="#B0B0B1" stroke-width="0.65" fill="none"/>
+      <circle cx="27" cy="25" r="11.5" stroke="#B0B0B1" stroke-width="0.65" fill="none"/>
+      <circle cx="20" cy="21" r="1.8" fill="#B0B0B1"/>
+    </svg>
+    <span class="logo-txt">Ikigai Medical</span>
+  </div>
+  <div class="nav-links">
+    <span>Weight Loss</span>
+    <span>Aesthetics</span>
+    <span>Wellness</span>
+    <span>Our Doctor</span>
+    <span>Blog</span>
+    <span>Contact</span>
+  </div>
+  <div class="nav-cta">Book Appointment</div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero marble">
+  <div class="hero-left">
+    <div class="eyebrow">Medical Weight Management · Singapore</div>
+    <div class="h1">Weight Loss<br>Treatment</div>
+    <div class="h1-sub">Doctor-supervised, evidence-based care</div>
+    <div class="hero-body">For many patients, diet and exercise are the foundation of weight management. However, some individuals continue to struggle despite consistent efforts. Doctor-prescribed medications target appetite regulation, metabolism, and digestion in ways lifestyle changes alone cannot achieve.</div>
+    <div class="btns">
+      <div class="btn-blk">View Programs</div>
+      <div class="btn-out">WhatsApp +65 9637 2218</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat">
+      <div class="stat-lbl">Eligibility Criteria</div>
+      <div class="stat-val">BMI 30+</div>
+      <div class="stat-sub">Or BMI 27+ with diabetes, hypertension or high cholesterol</div>
+    </div>
+    <div class="stat">
+      <div class="stat-lbl">Medication Options</div>
+      <div class="stat-val">10</div>
+      <div class="stat-sub">Injectable, oral & dual-agonist programs available</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MEDICATION STRIP ═══ -->
+<div class="strip">
+  <div class="si"><div class="si-top">Ozempic</div><div class="si-bot">Semaglutide 0.25–1mg · Weekly</div></div>
+  <div class="si"><div class="si-top">Wegovy</div><div class="si-bot">Semaglutide 2.4mg · Weekly</div></div>
+  <div class="si"><div class="si-top">Mounjaro</div><div class="si-bot">Tirzepatide GLP-1 + GIP · Weekly</div></div>
+  <div class="si"><div class="si-top">Saxenda</div><div class="si-bot">Liraglutide · Daily Injection</div></div>
+  <div class="si"><div class="si-top">Rybelsus</div><div class="si-bot">Oral Semaglutide · Daily Tablet</div></div>
+</div>
+
+<!-- ═══ WHY MEDICATION ═══ -->
+<div class="sec" style="background:var(--w);">
+  <div class="why-wrap">
+    <div style="flex:1;">
+      <div class="sec-eye">Why Medication May Be Needed</div>
+      <div class="sec-h2">Doctor-Supervised<br>Weight Loss</div>
+      <div class="sec-it">in Singapore</div>
+      <div class="sec-p">Even with healthy eating and regular activity, many people hit a plateau. Hormonal changes, slowed metabolism, genetic predisposition, and strong appetite signals can all make long-term weight loss difficult.<br><br>Prescription weight loss medications are not the same as over-the-counter slimming products. They are powerful treatments that require medical expertise to use safely. Before recommending any option, our doctor reviews each patient's BMI, health conditions, and medical history. Follow-up visits allow adjustment of doses, management of side effects, and ongoing personalised support.<br><br>This ensures treatment is not only safe but also effective — with a plan that is fully personalised to each patient's health and goals.</div>
+      <span class="txt-link">Learn more about our approach →</span>
+    </div>
+    <div class="why-right">
+      <div class="rsn"><strong>Hormonal Changes</strong><p>Hormonal shifts, slowed metabolism and genetic predisposition create biological barriers that lifestyle changes alone cannot overcome.</p></div>
+      <div class="rsn"><strong>Appetite Regulation</strong><p>GLP-1 therapies suppress appetite, slow gastric emptying and improve satiety — making weight control more achievable.</p></div>
+      <div class="rsn"><strong>Medical Supervision</strong><p>Obesity is a chronic, biologically regulated condition. Doctor-supervised treatment addresses the underlying physiology, not just the number on the scale.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="divline"></div>
+
+<!-- ═══ ELIGIBILITY ═══ -->
+<div class="sec marble">
+  <div class="sec-eye">Who Qualifies</div>
+  <div class="sec-h2">When Should Weight Loss<br>Medications Be Considered?</div>
+  <div class="sec-it">Prescription treatment criteria in Singapore</div>
+  <div class="eg">
+    <div class="ec"><div class="en">01</div><div class="et">BMI 30 or Higher</div><div class="eb">Medications are typically prescribed for patients with a BMI of 30 or higher, based on international clinical standards balancing treatment benefits against potential risks.</div></div>
+    <div class="ec"><div class="en">02</div><div class="et">BMI 27+ with Comorbidities</div><div class="eb">May be considered for patients with BMI 27+ who have weight-related conditions such as type 2 diabetes, hypertension, or high cholesterol.</div></div>
+    <div class="ec"><div class="en">03</div><div class="et">Lifestyle Efforts First</div><div class="eb">Healthy nutrition, physical activity, and improved sleep should be tried first. Prescription treatments support — but do not replace — lifestyle modification.</div></div>
+  </div>
+</div>
+
+<!-- ═══ MEDICATIONS ═══ -->
+<div class="sec" style="background:var(--w);">
+  <div class="sec-eye">Categories of Treatment</div>
+  <div class="sec-h2">Available Weight Loss<br>Medications in Singapore</div>
+  <div class="sec-it">All treatments are doctor-prescribed and supervised</div>
+  <div class="mtabs">
+    <div class="mtab on" onclick="switchM('inj',this)">Injectable Medications</div>
+    <div class="mtab" onclick="switchM('oral',this)">Oral Medications</div>
+  </div>
+  <div id="inj" class="mpanel on">
+    <div class="mrow">
+      <div class="mn">01</div>
+      <div class="mi">
+        <div class="mname">Semaglutide — Ozempic</div>
+        <div class="mdesc">GLP-1 Weekly Injection · 0.25mg to 1mg · Originally approved for type 2 diabetes</div>
+        <div class="mtrial">Prescribed off-label for weight control at lower doses. Appetite regulation, slowed gastric emptying, improved satiety. Gradual dose escalation: 0.25mg → 0.5mg → 1mg.</div>
+      </div>
+      <div class="mbadge">Weekly</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">02</div>
+      <div class="mi">
+        <div class="mname">Semaglutide High Dose — Wegovy</div>
+        <div class="mdesc">GLP-1 Weekly Injection · Up to 2.4mg · Approved specifically for weight management</div>
+        <div class="mtrial">STEP 1: 14.9% body weight loss vs 2.4% placebo over 68 weeks. STEP 2 (T2D): 9.6%. STEP 3 (with lifestyle): 16%. STEP 4: continued treatment maintains weight loss.</div>
+      </div>
+      <div class="mbadge">Weekly</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">03</div>
+      <div class="mi">
+        <div class="mname">Tirzepatide — Mounjaro</div>
+        <div class="mdesc">Dual GLP-1 + GIP Weekly Injection · Targets both GLP-1 and GIP pathways simultaneously</div>
+        <div class="mtrial">SURMOUNT-1: 15–20% body weight loss over 72 weeks — strongest results of any approved therapy. SURMOUNT-2 (T2D): 13–15% over 72 weeks.</div>
+      </div>
+      <div class="mbadge">Weekly</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">04</div>
+      <div class="mi">
+        <div class="mname">Liraglutide — Saxenda</div>
+        <div class="mdesc">GLP-1 Daily Injection · First GLP-1 receptor agonist approved for weight loss in Singapore</div>
+        <div class="mtrial">SCALE trials: average 5–10% body weight loss over one year when combined with lifestyle changes. Proven safety record; daily structured dosing routine.</div>
+      </div>
+      <div class="mbadge">Daily</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">05</div>
+      <div class="mi">
+        <div class="mname">Retatrutide</div>
+        <div class="mdesc">Triple GLP-1 + GIP + Glucagon Agonist · Investigational therapy by Eli Lilly</div>
+        <div class="mtrial">Currently in advanced clinical development. Not yet approved in Singapore or internationally. Consult doctor for latest availability status.</div>
+        <span class="minv">Investigational — not yet approved</span>
+      </div>
+      <div class="mbadge">Weekly</div>
+      <div class="marr">→</div>
+    </div>
+  </div>
+  <div id="oral" class="mpanel">
+    <div class="mrow">
+      <div class="mn">01</div>
+      <div class="mi">
+        <div class="mname">Rybelsus — Oral Semaglutide</div>
+        <div class="mdesc">GLP-1 Daily Tablet · 3mg, 7mg, 14mg · First GLP-1 treatment available in pill form</div>
+        <div class="mtrial">PIONEER trials: 4–6kg weight reduction over six months. Must be taken first thing in the morning on an empty stomach with plain water. Wait 30 minutes before food, drink or other medications.</div>
+      </div>
+      <div class="mbadge">Daily Tablet</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">02</div>
+      <div class="mi">
+        <div class="mname">Orlistat</div>
+        <div class="mdesc">Fat Absorption Blocker · Inhibits dietary fat absorption in the intestines</div>
+        <div class="mtrial">Safe for long-term use. Modest weight loss results. Common gastrointestinal side effects include oily stools and diarrhoea. Unabsorbed fat is excreted.</div>
+      </div>
+      <div class="mbadge">Oral</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">03</div>
+      <div class="mi">
+        <div class="mname">Phentermine</div>
+        <div class="mdesc">Appetite Suppressant · Centrally acting — reduces hunger signals in the brain</div>
+        <div class="mtrial">Usually prescribed for short-term use only. Less commonly used today. GLP-1 and dual-agonist therapies are generally preferred for sustained weight management.</div>
+      </div>
+      <div class="mbadge">Oral</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">04</div>
+      <div class="mi">
+        <div class="mname">Bupropion – Naltrexone</div>
+        <div class="mdesc">Combination Oral Tablet · Targets appetite and reward pathways in the brain</div>
+        <div class="mtrial">Prescribed for selected patients under doctor assessment. Suitable for cases where appetite and behavioural factors are key drivers of weight gain.</div>
+      </div>
+      <div class="mbadge">Oral</div>
+      <div class="marr">→</div>
+    </div>
+    <div class="mrow">
+      <div class="mn">05</div>
+      <div class="mi">
+        <div class="mname">Orforglipron</div>
+        <div class="mdesc">Oral GLP-1 Receptor Agonist · Emerging non-peptide tablet therapy</div>
+        <div class="mtrial">Available in Singapore. Consult doctor for suitability assessment and current clinical evidence review.</div>
+      </div>
+      <div class="mbadge">Oral</div>
+      <div class="marr">→</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CLINICAL TRIAL DATA ═══ -->
+<div class="sec marble">
+  <div class="sec-eye">Clinical Evidence</div>
+  <div class="sec-h2">Expected Weight Loss Results<br>by Medication</div>
+  <div class="sec-it">Based on published international clinical trials</div>
+  <div class="tg">
+    <div class="tc">
+      <div class="td">Mounjaro — Tirzepatide</div>
+      <div class="tp">15–20%</div>
+      <div class="ts">SURMOUNT-1 · 72 weeks · Most effective available</div>
+    </div>
+    <div class="tc">
+      <div class="td">Wegovy — Semaglutide 2.4mg</div>
+      <div class="tp">14.9%</div>
+      <div class="ts">STEP 1 Trial · 68 weeks · vs 2.4% placebo</div>
+    </div>
+    <div class="tc">
+      <div class="td">Saxenda — Liraglutide</div>
+      <div class="tp">5–10%</div>
+      <div class="ts">SCALE Trials · Over one year</div>
+    </div>
+    <div class="tc">
+      <div class="td">Rybelsus — Oral Semaglutide</div>
+      <div class="tp">4–6 kg</div>
+      <div class="ts">PIONEER Trials · Over six months</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COST ═══ -->
+<div class="costbar">
+  <div>
+    <div class="cl">Indicative Treatment Cost</div>
+    <div class="cv">$598 – $898</div>
+    <div class="cs">Per box or pen, depending on brand and dosage</div>
+  </div>
+  <div class="cn">Prices reflect medication type, dosage strength, and treatment duration. Doctor-supervised programmes include consultation, medical monitoring, dose adjustments, and follow-up support — not medication alone. Choosing a clinic should be based on safety, medical expertise, and long-term outcomes.</div>
+</div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<div class="sec" style="background:var(--bk);">
+  <div class="sec-eye" style="color:rgba(255,255,255,0.28);">The Process</div>
+  <div class="sec-h2" style="color:var(--w);">How Our Doctor<br>Assesses & Treats</div>
+  <div class="sec-it" style="color:rgba(255,255,255,0.36);">A fully personalised, medically supervised journey</div>
+  <div class="howsteps">
+    <div class="step"><div class="sdot on">01</div><div class="st">Consultation</div><div class="ss">Full review of BMI, health conditions & medical history</div></div>
+    <div class="step"><div class="sdot">02</div><div class="st">Assessment</div><div class="ss">Body composition, metabolic labs & lifestyle evaluation</div></div>
+    <div class="step"><div class="sdot">03</div><div class="st">Your Plan</div><div class="ss">Personalised prescription — medication, dose & lifestyle support</div></div>
+    <div class="step"><div class="sdot">04</div><div class="st">Follow-Up</div><div class="ss">Regular reviews, dose adjustments & side-effect management</div></div>
+    <div class="step"><div class="sdot">05</div><div class="st">Results</div><div class="ss">Safe, sustained weight loss with ongoing medical support</div></div>
+  </div>
+</div>
+
+<!-- ═══ DOCTOR ═══ -->
+<div class="sec" style="background:var(--w);">
+  <div class="docwrap">
+    <div class="docphoto">Dr [Name]</div>
+    <div style="flex:1;">
+      <div class="sec-eye">Our Doctor</div>
+      <div class="docname">Dr [Physician Name]</div>
+      <div class="doctit">Medical Aesthetic Clinic Singapore — Doctor-Led Weight Management & Aesthetic Care</div>
+      <div class="credlist">
+        <div class="cred">MBBS (Singapore)</div>
+        <div class="cred">MRCS (Edinburgh)</div>
+        <div class="cred">PgDip Practical Dermatology (Cardiff)</div>
+        <div class="cred">MSc Practical Dermatology (Cardiff)</div>
+        <div class="cred">Diploma in Aesthetic Medicine (AAAM, USA)</div>
+        <div class="cred">Accredited by the Aesthetic Dermatology Educational Group (ADEG), Singapore</div>
+      </div>
+      <div class="docbio">Our clinic focuses on structured, medically supervised weight management supported by evidence-based treatment protocols. All weight-loss programmes begin with a comprehensive medical assessment to ensure suitability, safety, and appropriate treatment planning. Prescription-based therapies are provided under direct doctor supervision, with treatment plans individualised according to each patient's health profile and weight-management goals. Ongoing medical monitoring and follow-up form an integral part of care to support safety, tolerance, and sustainable outcomes.</div>
+      <div class="locs">
+        <div class="loc"><div class="locdot"></div><div><div class="locname">Changi City Point</div><div class="locaddr">#02-12/13 Changi City Point</div></div></div>
+        <div class="loc"><div class="locdot"></div><div><div class="locname">Lucky Plaza</div><div class="locaddr">#05-51, Lucky Plaza<br>By Appointment Only</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<div class="ctabar marble">
+  <div>
+    <div class="ctaeye">Begin Your Journey</div>
+    <div class="ctah2">Book Your<br>Consultation</div>
+    <div class="ctait">Free 15-minute assessment — no obligation</div>
+  </div>
+  <div class="ctabtns">
+    <div class="wabtn"><div class="wadot"></div>WhatsApp +65 9637 2218</div>
+    <div class="bkbtn">Book Online Appointment</div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="footer">
+  <div class="flogo">Ikigai Medical</div>
+  <div class="flinks">
+    <span>Privacy Policy</span>
+    <span>Terms of Use</span>
+    <span>MOH Notice</span>
+    <span>© 2025 Ikigai Medical</span>
+  </div>
+</div>
+
+</div><!-- end .page -->
+</div>
+
+<!-- FLOATING WA -->
+<div class="wafloat">💬</div>
+
+<script>
+function switchM(id,el){
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+}
+</script>
